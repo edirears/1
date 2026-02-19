@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Y Tube Downloader</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+background: linear-gradient(135deg,#0f172a,#1e293b);
+color:white;
+min-height:100vh;
+display:flex;
+flex-direction:column;
+}
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 60px;
+background: rgba(0,0,0,0.4);
+backdrop-filter: blur(10px);
+}
+
+.logo{
+font-size:22px;
+font-weight:600;
+letter-spacing:1px;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin-left:25px;
+transition:0.3s;
+font-size:15px;
+}
+
+nav a:hover{
+color:#3b82f6;
+}
+
+.page{
+display:none;
+flex:1;
+padding:80px 20px;
+text-align:center;
+animation:fade 0.4s ease;
+}
+
+.active{
+display:block;
+}
+
+h1{
+font-size:42px;
+margin-bottom:15px;
+}
+
+p{
+opacity:0.8;
+margin-bottom:20px;
+}
+
+.download-box{
+margin-top:40px;
+}
+
+input{
+width:400px;
+max-width:90%;
+padding:15px;
+border:none;
+border-radius:10px;
+font-size:15px;
+outline:none;
+}
+
+button{
+padding:15px 30px;
+margin-left:10px;
+border:none;
+border-radius:10px;
+background:#3b82f6;
+color:white;
+font-size:15px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#2563eb;
+transform:scale(1.05);
+}
+
+.policy{
+text-align:left;
+max-width:800px;
+margin:auto;
+line-height:1.8;
+}
+
+footer{
+text-align:center;
+padding:20px;
+background:rgba(0,0,0,0.4);
+font-size:14px;
+opacity:0.7;
+}
+
+@keyframes fade{
+from{opacity:0; transform:translateY(10px);}
+to{opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">Y Tube Downloader</div>
+<nav>
+<a href="#" onclick="showPage('home')">Home</a>
+<a href="#" onclick="showPage('privacy')">Privacy Policy</a>
+</nav>
+</header>
+
+<!-- HOME PAGE -->
+<section id="home" class="page active">
+<h1>Download Videos Instantly</h1>
+<p>Fast. Secure. Premium Experience.</p>
+
+<div class="download-box">
+<input type="text" id="videoLink" placeholder="Paste video link here...">
+<button onclick="downloadVideo()">Download</button>
+</div>
+</section>
+
+<!-- PRIVACY PAGE -->
+<section id="privacy" class="page">
+<h1>Privacy Policy</h1>
+
+<div class="policy">
+<p>We respect your privacy and are committed to protecting user information.</p>
+
+<script>
+for(let i=1;i<=50;i++){
+document.write("<p>"+i+". We do not collect personal data. User entered links are not stored. Downloads are processed locally. No login required. Secure encrypted environment maintained at all times.</p>");
+}
+</script>
+
+<p>Policy may update anytime without prior notice.</p>
+</div>
+</section>
+
+<footer>
+© 2026 Y Tube Downloader. All rights reserved.
+</footer>
+
+<script>
+function showPage(page){
+document.getElementById("home").classList.remove("active");
+document.getElementById("privacy").classList.remove("active");
+document.getElementById(page).classList.add("active");
+}
+
+function downloadVideo(){
+let link = document.getElementById("videoLink").value;
+
+if(link.trim()===""){
+alert("Please paste a video link first.");
+return;
+}
+
+const a=document.createElement("a");
+a.href="video.mp4";
+a.download="video.mp4";
+document.body.appendChild(a);
+a.click();
+document.body.removeChild(a);
+}
+</script>
+
+</body>
+</html>
